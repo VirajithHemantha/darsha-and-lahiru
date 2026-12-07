@@ -8,6 +8,6 @@ const path = window.location.pathname;
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    {path === '/admin' ? <AdminPage /> : <App />}
+    {path.replace(/\/+$/, '').toLowerCase() === '/admin' ? <AdminPage /> : <App />}
   </StrictMode>,
 );

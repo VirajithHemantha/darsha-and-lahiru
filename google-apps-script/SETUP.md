@@ -1,17 +1,10 @@
-1. Open your Google Sheet and create two tabs named RSVP and WISH.
-2. Open Extensions > Apps Script.
-3. Replace script content with code from google-apps-script/code.gs.
-4. Click Deploy > New deployment.
-5. Select type: Web app.
-6. Execute as: Me.
-7. Who has access: Anyone.
-8. Deploy and copy the Web App URL.
-9. In your project root, create a file named .env with:
+# Google Sheets setup (RSVP + Wishes)
 
-VITE_GOOGLE_APPS_SCRIPT_URL=YOUR_WEB_APP_URL
+1. Open the spreadsheet: https://docs.google.com/spreadsheets/d/1eKm8sNGI7KQtjJxOxvALALbAlbraGRQzZep0hP8LmUY/edit
+2. Extensions → Apps Script. Replace Code.gs with the contents of `/code.ts` (same as `code.gs` here). Save.
+3. (Optional) Run `setupSheets` once to create the `RSVP` and `Wishes` tabs with headers. Otherwise they are created automatically on the first submission.
+4. Deploy → New deployment → Type: Web app → Execute as: **Me** → Who has access: **Anyone** → Deploy, and authorize.
+5. Copy the Web app URL (ends with `/exec`) into `GOOGLE_SCRIPT_URL` in `src/config.ts`
+   (or set `VITE_GOOGLE_APPS_SCRIPT_URL` in Vercel → Environment Variables), then redeploy the site.
 
-10. Restart Vite dev server.
-
-Notes:
-- If you update Apps Script code later, redeploy a new version.
-- The frontend sends RSVP to sheet RSVP and wishes to sheet WISH.
+If you edit the script later: Deploy → Manage deployments → Edit → Version: New version, so the URL stays the same.
