@@ -22,9 +22,9 @@ export const Hero: React.FC = () => {
         style={{ y: y1, scale }}
       >
         <img
-          src="/1.jpg"
+          src="/a/1.jpeg"
           alt="Lahiru and Darsha"
-          className="w-full h-full object-cover opacity-85"
+          className="w-full h-full object-cover opacity-90 blur-[3px] brightness-[0.7] scale-105"
           style={{ objectPosition: 'center 15%' }}
         />
         {/* Soft elegant gradient overlays to ensure text readability & premium feel */}
