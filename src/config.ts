@@ -21,6 +21,10 @@ export const WEDDING = {
   venue: 'Hotel Seagate',
   venueCity: 'Kaluthara',
   mapQuery: 'Hotel Seagate Kalutara Sri Lanka',
+  rsvpContacts: [
+    { name: 'Darsha', phone: '077 959 1624', tel: '+94779591624' },
+    { name: 'Lahiru', phone: '075 913 3528', tel: '+94759133528' },
+  ],
 };
 
 // Google Apps Script Web App URL (see code.ts). Paste your deployment URL here,

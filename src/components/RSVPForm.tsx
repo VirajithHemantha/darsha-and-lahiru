@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { CheckCircle, Loader2, Heart, Sparkles } from 'lucide-react';
-import { submitToSheet, getGuestDisplayName } from '../config';
+import { CheckCircle, Loader2, Heart, Phone, Sparkles } from 'lucide-react';
+import { WEDDING, submitToSheet, getGuestDisplayName } from '../config';
 
 export const RSVPForm: React.FC = () => {
   const [formData, setFormData] = useState({
@@ -67,6 +67,26 @@ export const RSVPForm: React.FC = () => {
           </p>
 
           <div className="w-12 h-[1px] bg-brand-beige/50 mx-auto lg:mx-0" />
+
+          <div className="mt-8">
+            <p className="text-[10px] uppercase tracking-[0.2em] font-bold text-stone-500 mb-4">
+              RSVP Contacts
+            </p>
+            <div className="flex flex-col gap-3 max-w-xs mx-auto lg:mx-0">
+              {WEDDING.rsvpContacts.map(({ name, phone, tel }) => (
+                <a
+                  key={tel}
+                  href={`tel:${tel}`}
+                  aria-label={`Call ${name} on ${phone}`}
+                  className="flex items-center gap-4 px-5 py-3 rounded-full bg-white/70 border border-brand-beige/30 shadow-sm hover:bg-white transition-all duration-300"
+                >
+                  <Phone className="w-4 h-4 shrink-0 text-brand-beige-deep" />
+                  <span className="font-serif italic text-lg text-stone-800">{name}</span>
+                  <span className="ml-auto font-sans text-sm text-stone-600 whitespace-nowrap">{phone}</span>
+                </a>
+              ))}
+            </div>
+          </div>
         </div>
 
         {/* Right Side: Flowing Form */}
